@@ -11,7 +11,7 @@ ide --doctor              # what's installed / missing
 
 ## What install.sh does
 1. Creates `~/.local/ide-env` from conda-forge (micromamba/mamba/conda, whichever exists; downloads micromamba if none):
-   neovim, tmux, ripgrep, clangd, ruff, python-lsp-server, debugpy, ipython. Never touches your science env.
+   neovim, tmux, ripgrep, clang-tools (clangd), ruff, python-lsp-server, debugpy, ipython. Never touches your science env.
 2. Symlinks `~/.config/nvim`, `~/.tmux.conf` (existing files are backed up as `*.bak.<timestamp>`), the helper
    scripts and tool binaries into `~/.local/bin`.
 3. Installs nvim plugins (`lazy.nvim`; versions pinned by `nvim/lazy-lock.json`).

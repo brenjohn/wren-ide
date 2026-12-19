@@ -12,7 +12,8 @@
 # so it works on clusters with old glibc and without root.
 set -euo pipefail
 
-IDE_HOME="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
+IDE_HOME="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
+[ -d "$IDE_HOME/nvim" ] && [ -d "$IDE_HOME/bin" ] || { echo "install.sh: cannot locate the repo (got $IDE_HOME); run it as ./install.sh from the repo" >&2; exit 1; }
 IDE_ENV="${IDE_ENV:-$HOME/.local/ide-env}"
 BIN="$HOME/.local/bin"
 offline=0; skip_env=0; kitty=0
@@ -56,7 +57,7 @@ make_env() {
   fi
   say "creating $IDE_ENV with $solver (conda-forge only)"
   "$solver" create -y -p "$IDE_ENV" -c conda-forge --override-channels \
-    python=3.12 neovim tmux ripgrep clangd clang-format ruff python-lsp-server debugpy ipython \
+    python=3.12 neovim tmux ripgrep clang-tools ruff python-lsp-server debugpy ipython \
     || { warn "env creation failed; continuing with tools already on PATH"; return; }
 }
 
