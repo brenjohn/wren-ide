@@ -119,3 +119,10 @@ nvim-tmux-ide/
   F8 = continue. Shift/Ctrl-Enter work only in terminals/tmux that pass extended keys; Alt-Enter and `Space n/c` always work.
 - Python debugger adapter runs in `~/.local/ide-env`; the debuggee uses the python of your active conda/venv/module.
 - Verified locally with an isolated tmux server: cell send, state persistence, indented-block paste, plot saving.
+
+## Changes after first install
+- `Space r`/`F5` on Python files now sends `%cd -q <file dir>` before `%run -i` (disable: `vim.g.ide_cd_on_run = false`
+  in `~/.ide.local.lua`). C/C++ run behaviour unchanged. `Space cd` does only the cd.
+- Tabs: bufferline.nvim in buffer mode (one tab per file, clickable, x / middle-click closes, offset past the tree).
+  `lua/ide/tabs.lua` closes a buffer without closing windows and prompts on unsaved changes. Quickfix close moved to `Space X`.
+- Pending decision: highlight copies of the selection (see discussion; plain `*`/`/` search works today).

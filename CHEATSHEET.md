@@ -19,6 +19,10 @@ drag pane borders to resize, wheel to scroll, drag to select. Press Space and wa
 | Restart console | | `Space R` |
 | File explorer | `F1` | `Space e` (`Space E` reveals current file) |
 | View latest plot | | `Space v` (or run `ide-plot` in a shell) |
+| Open file in a tab | click it in the tree | tabs sit above the editor; click a tab to switch |
+| Close tab | click its `×` or middle-click | `Space x` (asks before discarding changes) |
+| Next / previous tab, jump to tab N | `]b` / `[b` | `Space 1`..`Space 9` |
+| cd IPython to this file's folder | | `Space cd` (`Space r` does this automatically) |
 
 Shift/Ctrl-Enter and F-keys depend on the terminal. In GNOME Terminal F1/F10/F11 are grabbed
 (Preferences → Shortcuts: disable "Enable shortcuts", turn off the menu accelerator) — otherwise use the Space keys.
@@ -27,7 +31,7 @@ Cells are lines starting with `# %%` (highlighted). Plots: `plt.show()` saves to
 
 ## C / C++
 `F5` compile current file (`-g -O0 -Wall -Wextra`, output `build/<name>`) and run in the bottom pane; errors go to the
-quickfix list (`Enter` jumps, `Space x` closes). `Space m` / `Space M` = `make` / `make clean`. `Space h` header↔source.
+quickfix list (`Enter` jumps, `Space X` closes). `Space m` / `Space M` = `make` / `make clean`. `Space h` header↔source.
 `Space pp` = gprof. `:Run <cmd>` runs any command in the bottom pane. Debugger: gdb ≥14 via DAP; older gdb → `:Termdebug`.
 For clangd on Makefile projects create `compile_commands.json` (`bear -- make`) or a `compile_flags.txt` with your `-I`/`-D` flags.
 

@@ -31,6 +31,26 @@ require("lazy").setup({
     end,
   },
 
+  {
+    "akinsho/bufferline.nvim",
+    version = "*",
+    config = function()
+      local close = function(n) require("ide.tabs").close(n) end
+      require("bufferline").setup({ options = {
+        mode = "buffers",
+        close_command = close,
+        right_mouse_command = nil,
+        middle_mouse_command = close,
+        buffer_close_icon = "×",
+        modified_icon = "●",
+        show_buffer_icons = false,
+        color_icons = false,
+        diagnostics = false,
+        always_show_bufferline = true,
+        offsets = { { filetype = "NvimTree", text = "Files", separator = true } },
+      } })
+    end,
+  },
   { "nvim-lualine/lualine.nvim", opts = { options = { icons_enabled = false, theme = "auto" } } },
   { "folke/which-key.nvim", event = "VeryLazy", opts = { icons = { mappings = false } } },
   {

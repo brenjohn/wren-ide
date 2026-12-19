@@ -95,7 +95,16 @@ function M.run_file()
   vim.cmd("silent! update")
   local pane = T.pane("IPY")
   if not pane then return end
+  if vim.g.ide_cd_on_run ~= false then
+    T.type(pane, "%cd -q " .. q(vim.fn.expand("%:p:h")))
+  end
   T.type(pane, "%run " .. (vim.g.ide_run_flags or "-i") .. " " .. q(vim.fn.expand("%:p")))
+end
+
+function M.cd_here()
+  local pane = T.pane("IPY")
+  if not pane then return end
+  T.type(pane, "%cd " .. q(vim.fn.expand("%:p:h")))
 end
 
 function M.profile_file()

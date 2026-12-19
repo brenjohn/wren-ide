@@ -47,7 +47,7 @@ map("n", "<leader>pc", ipy.profile_cell, { desc = "Profile cell (%%prun)" })
 map("n", "<leader>m", function() build.make() end, { desc = "make" })
 map("n", "<leader>M", function() build.make("clean") end, { desc = "make clean" })
 map("n", "<leader>h", "<Cmd>ClangdSwitchSourceHeader<CR>", { desc = "Switch header/source" })
-map("n", "<leader>x", function() vim.cmd("cclose") end, { desc = "Close quickfix" })
+map("n", "<leader>X", function() vim.cmd("cclose") end, { desc = "Close quickfix" })
 
 -- ---- debugging (needs nvim-dap; defined in plugins.lua once loaded) ---------
 local function dap_call(fn)
@@ -82,3 +82,12 @@ map({ "n", "x" }, "<leader>de", dap_call(function() require("dapui").eval() end)
 map("n", "<F1>", "<Cmd>NvimTreeToggle<CR>", { desc = "File tree" })
 map("n", "<leader>e", "<Cmd>NvimTreeToggle<CR>", { desc = "File tree" })
 map("n", "<leader>E", "<Cmd>NvimTreeFindFile<CR>", { desc = "Reveal file in tree" })
+
+-- ---- tabs (one per open file) -----------------------------------------------
+map("n", "<leader>x", function() require("ide.tabs").close() end, { desc = "Close tab" })
+map("n", "]b", "<Cmd>bnext<CR>", { desc = "Next tab" })
+map("n", "[b", "<Cmd>bprevious<CR>", { desc = "Previous tab" })
+for i = 1, 9 do
+  map("n", "<leader>" .. i, function() pcall(vim.cmd, "BufferLineGoToBuffer " .. i) end, { desc = "Go to tab " .. i })
+end
+map("n", "<leader>cd", ipy.cd_here, { desc = "cd IPython to this file's folder" })
