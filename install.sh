@@ -57,7 +57,7 @@ make_env() {
   fi
   say "creating $IDE_ENV with $solver (conda-forge only)"
   "$solver" create -y -p "$IDE_ENV" -c conda-forge --override-channels \
-    python=3.12 neovim tmux ripgrep clang-tools ruff python-lsp-server debugpy ipython \
+    python=3.12 nvim tmux ripgrep clang-tools ruff python-lsp-server debugpy ipython \
     || { warn "env creation failed; continuing with tools already on PATH"; return; }
 }
 
