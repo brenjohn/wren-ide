@@ -1,0 +1,64 @@
+#!/usr/bin/env bash
+# Report what is installed / working. Exit status = number of hard failures.
+export PATH="$HOME/.local/bin:$PATH"
+IDE_ENV="${IDE_ENV:-$HOME/.local/ide-env}"
+fail=0
+ok()   { printf '  \033[32m✔\033[0m %-14s %s\n' "$1" "$2"; }
+warn() { printf '  \033[33m!\033[0m %-14s %s\n' "$1" "$2"; }
+bad()  { printf '  \033[31m✘\033[0m %-14s %s\n' "$1" "$2"; fail=$((fail+1)); }
+ver()  { "$@" 2>&1 | head -1; }
+vge()  { awk -v a="$1" -v b="$2" 'BEGIN{n=split(a,x,".");m=split(b,y,".");for(i=1;i<=3;i++){if((x[i]+0)>(y[i]+0))exit 0;if((x[i]+0)<(y[i]+0))exit 1}exit 0}'; }
+
+echo "Host: $(hostname) ${SSH_CONNECTION:+(ssh session)}"
+echo "Core"
+if command -v nvim >/dev/null; then
+  v="$(nvim --version | head -1 | sed -E 's/.*v([0-9.]+).*/\1/')"
+  if vge "$v" 0.10.0; then ok nvim "$v ($(command -v nvim))"; else bad nvim "$v: need >= 0.10 (run install.sh)"; fi
+else bad nvim "not found"; fi
+if command -v tmux >/dev/null; then
+  v="$(tmux -V | sed -E 's/[^0-9]*([0-9.]+).*/\1/')"
+  if vge "$v.0" 2.9.0; then ok tmux "$(tmux -V)"; else bad tmux "$(tmux -V): too old"; fi
+else bad tmux "not found"; fi
+command -v git >/dev/null && ok git "$(git --version)" || warn git "not found (plugin install needs it)"
+
+echo "Python"
+if command -v python3 >/dev/null; then ok python "$(python3 --version) ($(command -v python3))"; else bad python "not found (module load python / conda activate)"; fi
+if command -v ipython >/dev/null; then ok ipython "$(ipython --version) ($(command -v ipython))"
+elif [ -x "$IDE_ENV/bin/ipython" ]; then warn ipython "only the bundled one in $IDE_ENV (no science libs); activate your env"
+else bad ipython "not found"; fi
+if [ -x "$IDE_ENV/bin/python" ] && "$IDE_ENV/bin/python" -c 'import debugpy' 2>/dev/null; then ok debugpy "in $IDE_ENV"
+elif python3 -c 'import debugpy' 2>/dev/null; then ok debugpy "in PATH python"
+else warn debugpy "missing: Python debugging (F12/F10) unavailable"; fi
+command -v pylsp >/dev/null && ok pylsp found || { command -v pyright-langserver >/dev/null && ok pyright found || warn python-lsp "no pylsp/pyright: no Python completion"; }
+command -v ruff  >/dev/null && ok ruff "$(ruff --version)" || warn ruff "missing (lint)"
+python3 -c 'import matplotlib' 2>/dev/null && ok matplotlib found || warn matplotlib "not importable by python3 (fine if you do not plot)"
+
+echo "C / C++"
+command -v gcc >/dev/null && ok gcc "$(ver gcc --version)" || warn gcc "not found (module load gcc)"
+command -v g++ >/dev/null && ok g++ "$(ver g++ --version)" || warn g++ "not found"
+command -v make >/dev/null && ok make "$(ver make --version)" || warn make "not found"
+command -v clangd >/dev/null && ok clangd "$(ver clangd --version)" || warn clangd "missing: no C/C++ completion"
+if command -v gdb >/dev/null; then
+  g="$(gdb --version | head -1 | grep -oE '[0-9]+\.[0-9]+' | head -1)"
+  if vge "$g.0" 14.0.0; then ok gdb "$g (DAP debugging in nvim)"; else warn gdb "$g (<14: uses :Termdebug instead of the DAP UI)"; fi
+else warn gdb "not found: no C/C++ debugging"; fi
+command -v perf >/dev/null || true
+command -v gprof >/dev/null && ok gprof found || warn gprof "not found (C profiling)"
+
+echo "Tools & clipboard"
+command -v rg >/dev/null && ok ripgrep found || warn ripgrep "missing"
+if [ -n "${SSH_CONNECTION:-}" ]; then
+  ok clipboard "ssh session: OSC52 (needs an OSC52 terminal, e.g. kitty; GNOME Terminal ignores it)"
+elif [ -n "${WAYLAND_DISPLAY:-}" ] && command -v wl-copy >/dev/null; then ok clipboard "wl-copy (Wayland)"
+elif [ -n "${DISPLAY:-}" ] && command -v xclip >/dev/null; then ok clipboard "xclip (X11)"
+elif [ -n "${WAYLAND_DISPLAY:-}${DISPLAY:-}" ]; then warn clipboard "no wl-clipboard/xclip: install one (sudo apt install wl-clipboard); using OSC52 meanwhile"
+else warn clipboard "no display: OSC52 only"; fi
+
+echo "Config"
+[ -L "$HOME/.config/nvim" ] || [ -d "$HOME/.config/nvim" ] && ok nvim-config "$(readlink -f "$HOME/.config/nvim")" || bad nvim-config "~/.config/nvim missing (run install.sh)"
+[ -e "$HOME/.tmux.conf" ] && ok tmux-config "$(readlink -f "$HOME/.tmux.conf")" || bad tmux-config "~/.tmux.conf missing"
+[ -d "$HOME/.local/share/nvim/lazy/lazy.nvim" ] && ok plugins "$(ls "$HOME/.local/share/nvim/lazy" | wc -l) installed" || warn plugins "not installed yet (open nvim once with internet, or install.sh)"
+
+echo
+[ "$fail" -eq 0 ] && echo "All required pieces present." || echo "$fail required piece(s) missing."
+exit "$fail"

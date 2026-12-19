@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Open the newest saved plot (./_plots/NNN.png), or the file given as $1.
+# On a remote host (ssh / no display) print the path and an scp hint instead.
+f="${1:-}"
+if [ -z "$f" ]; then
+  f="$(ls -1t "${IDE_PLOT_DIR:-_plots}"/* 2>/dev/null | head -1)"
+fi
+[ -n "$f" ] && [ -e "$f" ] || { echo "ide-plot: no plots found in ${IDE_PLOT_DIR:-_plots}/" >&2; exit 1; }
+f="$(readlink -f "$f")"
+if [ -n "${SSH_CONNECTION:-}" ] || { [ -z "${DISPLAY:-}" ] && [ -z "${WAYLAND_DISPLAY:-}" ]; }; then
+  echo "$f"
+  echo "view locally:  scp $(whoami)@$(hostname -f 2>/dev/null || hostname):$f . && xdg-open $(basename "$f")"
+  exit 0
+fi
+for v in eog xdg-open feh display; do
+  if command -v "$v" >/dev/null 2>&1; then
+    nohup "$v" "$f" >/dev/null 2>&1 &
+    exit 0
+  fi
+done
+echo "$f"

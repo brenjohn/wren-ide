@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Start IPython for the IDE pane: Agg backend, plots saved to ./_plots, autoreload.
+self="$(readlink -f "$0")"
+IDE_HOME="$(dirname "$(dirname "$self")")"
+IDE_ENV="${IDE_ENV:-$HOME/.local/ide-env}"
+export MPLBACKEND=Agg
+export PATH="$HOME/.local/bin:$PATH"
+
+ipy="$(command -v ipython || true)"
+if [ -z "$ipy" ] && [ -x "$IDE_ENV/bin/ipython" ]; then
+  ipy="$IDE_ENV/bin/ipython"
+  echo "[ide] No ipython in your PATH (module load / conda activate your science env first)."
+  echo "[ide] Using the bundled one from $IDE_ENV (no numpy/scipy there)."
+fi
+
+if [ -n "$ipy" ]; then
+  "$ipy" --no-confirm-exit --no-banner \
+    --InteractiveShellApp.exec_files="['$IDE_HOME/ipython/ide_startup.py']"
+else
+  echo "[ide] ipython not found; falling back to plain python3."
+  python3 -i "$IDE_HOME/ipython/ide_startup.py"
+fi
+echo
+read -r -p "[ide] Python exited. Press Enter to close this pane (or restart from nvim with <leader>R)." _

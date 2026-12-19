@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# ide [DIR]        open (or reattach to) the IDE session for DIR: nvim | IPython
+# ide --doctor     check the installation
+# ide --kill [DIR] kill that session
+set -eu
+self="$(readlink -f "$0")"
+IDE_HOME="$(dirname "$(dirname "$self")")"
+export PATH="$HOME/.local/bin:$PATH"
+
+case "${1:-}" in
+  --doctor) exec "$IDE_HOME/bin/ide-doctor" ;;
+  -h|--help)
+    sed -n '2,4p' "$self" | sed 's/^# \{0,1\}//'; exit 0 ;;
+esac
+
+kill_it=0
+if [ "${1:-}" = "--kill" ]; then kill_it=1; shift; fi
+
+dir="$(cd "${1:-$PWD}" && pwd)"
+name="ide-$(basename "$dir" | tr -c 'A-Za-z0-9_\n' '_')"
+session="${IDE_SESSION:-$name}"
+
+command -v tmux >/dev/null || { echo "ide: tmux not found (run install.sh)" >&2; exit 1; }
+command -v nvim >/dev/null || { echo "ide: nvim not found (run install.sh)" >&2; exit 1; }
+
+if [ "$kill_it" = 1 ]; then tmux kill-session -t "$session"; exit 0; fi
+
+stty -ixon 2>/dev/null || true     # let Ctrl-S reach nvim (save)
+
+if ! tmux has-session -t "$session" 2>/dev/null; then
+  tmux new-session -d -s "$session" -n code -c "$dir" "$(command -v nvim)"
+  ipy="$(tmux split-window -h -d -t "$session:code" -l 40% -c "$dir" \
+          -P -F '#{pane_id}' "$IDE_HOME/bin/ide-ipython" 2>/dev/null ||
+         tmux split-window -h -d -t "$session:code" -p 40 -c "$dir" \
+          -P -F '#{pane_id}' "$IDE_HOME/bin/ide-ipython")"
+  tmux set-environment -t "$session" IDE_PANE_IPY "$ipy"
+  tmux select-pane -t "$session:code.1" 2>/dev/null || true
+fi
+
+if [ -n "${TMUX:-}" ]; then
+  tmux switch-client -t "$session"
+else
+  exec tmux attach-session -t "$session"
+fi

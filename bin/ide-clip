@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Read stdin and put it on the local system clipboard if a tool is available.
+# Over ssh (no display) this is a no-op: tmux's own OSC52 (set-clipboard on)
+# carries the text to your local terminal instead.
+data="$(cat)"
+if [ -n "${WAYLAND_DISPLAY:-}" ] && command -v wl-copy >/dev/null 2>&1; then
+  printf '%s' "$data" | wl-copy
+elif [ -n "${DISPLAY:-}" ] && command -v xclip >/dev/null 2>&1; then
+  printf '%s' "$data" | xclip -selection clipboard -in
+elif [ -n "${DISPLAY:-}" ] && command -v xsel >/dev/null 2>&1; then
+  printf '%s' "$data" | xsel --clipboard --input
+fi
+exit 0
