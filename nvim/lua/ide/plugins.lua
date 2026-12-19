@@ -17,7 +17,16 @@ require("lazy").setup({
       local api = require("nvim-tree.api")
       require("nvim-tree").setup({
         view = { width = 32 },
-        renderer = { icons = { show = { file = false, folder = false, folder_arrow = true, git = true } } },
+        renderer = { icons = {
+          show = { file = false, folder = false, folder_arrow = true, git = true },
+          -- plain characters: no Nerd Font needed
+          glyphs = {
+            folder = { arrow_closed = ">", arrow_open = "v" },
+            modified = "*", bookmark = "b", hidden = ".",
+            git = { unstaged = "M", staged = "S", unmerged = "!", renamed = "R",
+                    untracked = "U", deleted = "D", ignored = "i" },
+          },
+        } },
         update_focused_file = { enable = true },
         filters = { dotfiles = false },
         on_attach = function(bufnr)
