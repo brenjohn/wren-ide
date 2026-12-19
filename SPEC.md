@@ -126,4 +126,4 @@ nvim-tmux-ide/
 - Tabs: bufferline.nvim in buffer mode (one tab per file, clickable, x / middle-click closes, offset past the tree).
   `lua/ide/tabs.lua` closes a buffer without closing windows and prompts on unsaved changes. Quickfix close moved to `Space X`.
 - Pending decision: highlight copies of the selection (see discussion; plain `*`/`/` search works today).
-- ruff rules F401/I001 (unused/unsorted imports) are silenced in lua/ide/plugins.lua; other diagnostics unchanged.
+- ruff F401/I001 were briefly silenced, then re-enabled (default ruff rules apply).

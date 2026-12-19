@@ -112,11 +112,7 @@ require("lazy").setup({
           pycodestyle = { enabled = false }, pyflakes = { enabled = false }, mccabe = { enabled = false },
         } } } })
       end
-      if exe("ruff") then
-        -- F401 (unused import) and I001 (unsorted imports) underline every import line, which is noisy
-        -- for interactive work. Edit this list to change which ruff rules are silenced.
-        setup("ruff", { init_options = { settings = { lint = { ignore = { "F401", "I001" } } } } })
-      end
+      if exe("ruff") then setup("ruff") end
 
       vim.api.nvim_create_autocmd("LspAttach", {
         callback = function(ev)
