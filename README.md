@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo.png" alt="wren-ide logo" width="240">
+</p>
+
 # wren-ide
 
 A small, capable terminal IDE.
