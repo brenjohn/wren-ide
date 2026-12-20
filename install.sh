@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# nvim-tmux-ide installer. Idempotent, needs no root.
+# wren-ide installer. Idempotent, needs no root.
 #
 #   ./install.sh [--local|--remote] [--offline] [--no-env] [--kitty] [--help]
 #

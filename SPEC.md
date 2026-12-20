@@ -4,8 +4,8 @@
 Experienced computational physicist, long-time Spyder user, new to vim. Wants a terminal IDE with Spyder-like workflow
 (run cell/selection in persistent IPython, debugger, profiler) that also handles C/C++, supports mouse use and
 copy/paste, and is reproducible on remote HPC clusters via ssh.
-Deliverable of this plan: a git repo `~/nvim-tmux-ide/` containing the config + `install.sh`, and this spec saved as
-`~/nvim-tmux-ide/SPEC.md` (first step on approval).
+Deliverable of this plan: a git repo `~/wren-ide/` containing the config + `install.sh`, and this spec saved as
+`~/wren-ide/SPEC.md` (first step on approval).
 
 ## Findings about current machine
 - Ubuntu 24.04, Wayland, GNOME Terminal; nvim 0.9.5, tmux 3.4, gcc/g++ 13, gdb 15, git, ripgrep, conda (anaconda3, sci stack OK).
@@ -30,7 +30,7 @@ Deliverable of this plan: a git repo `~/nvim-tmux-ide/` containing the config + 
 
 ## Architecture
 ```
-nvim-tmux-ide/
+wren-ide/
   SPEC.md  README.md  CHEATSHEET.md
   install.sh            # idempotent; symlinks configs, bootstraps tools into ~/.local
   nvim/init.lua + lua/{options,keymaps,plugins,lsp,ipython,build}.lua
@@ -89,7 +89,7 @@ nvim-tmux-ide/
 - Local-vs-remote differences handled by runtime detection in config, not by branching repos.
 
 ## Implementation steps (after approval)
-1. Create `~/nvim-tmux-ide/`, write SPEC.md (this content) + CHEATSHEET.md (Spyder-key to nvim map, minimal vim survival keys).
+1. Create `~/wren-ide/`, write SPEC.md (this content) + CHEATSHEET.md (Spyder-key to nvim map, minimal vim survival keys).
 2. Write tmux.conf and nvim Lua modules; `bin/ide`, `ide-send`, `ide-plot`.
 3. Write `install.sh` and `doctor` check.
 4. Test locally; back up existing `~/.tmux.conf` first.

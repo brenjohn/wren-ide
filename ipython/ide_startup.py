@@ -1,4 +1,4 @@
-"""IPython startup for nvim-tmux-ide.
+"""IPython startup for wren-ide.
 
 - Forces a non-interactive matplotlib backend and makes plt.show() save every open
   figure to ./_plots/NNN.png (override dir with $IDE_PLOT_DIR) and print the path.

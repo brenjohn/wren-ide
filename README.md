@@ -1,10 +1,11 @@
-# nvim-tmux-ide
+# wren-ide
 
+A small, capable terminal IDE: Neovim + tmux as a Spyder replacement for Python and C/C++.
 Neovim + tmux as a Spyder replacement for Python and C/C++, reproducible on HPC login nodes without root.
 Full design: [SPEC.md](SPEC.md). Keys: [CHEATSHEET.md](CHEATSHEET.md).
 
 ```
-git clone <this repo> ~/nvim-tmux-ide && ~/nvim-tmux-ide/install.sh
+git clone <this repo> ~/wren-ide && ~/wren-ide/install.sh   # any folder name works
 ide ~/my-project          # nvim on the left, IPython on the right; run it again to reattach
 ide --doctor              # what's installed / missing
 ```
