@@ -111,6 +111,9 @@ function M.profile_file()
   vim.cmd("silent! update")
   local pane = T.pane("IPY")
   if not pane then return end
+  if vim.g.ide_cd_on_run ~= false then
+    T.type(pane, "%cd -q " .. q(vim.fn.expand("%:p:h")))
+  end
   T.type(pane, "%run -p -s cumulative -l 30 " .. q(vim.fn.expand("%:p")))
 end
 
