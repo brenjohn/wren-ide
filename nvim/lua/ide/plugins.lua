@@ -55,12 +55,15 @@ require("lazy").setup({
         show_buffer_icons = false,
         color_icons = false,
         diagnostics = false,
+        max_name_length = 30,
+        tab_size = 20,
+        separator_style = "thin",
         always_show_bufferline = true,
         offsets = { { filetype = "NvimTree", text = "Files", separator = true } },
       } })
     end,
   },
-  { "nvim-lualine/lualine.nvim", opts = { options = { icons_enabled = false, theme = "auto" } } },
+  { "nvim-lualine/lualine.nvim", opts = { options = { icons_enabled = false, theme = "auto", component_separators = "|", section_separators = "" } } },
   { "folke/which-key.nvim", event = "VeryLazy", opts = { icons = { mappings = false } } },
   {
     "lewis6991/gitsigns.nvim",
@@ -147,7 +150,12 @@ require("lazy").setup({
     dependencies = { "rcarriga/nvim-dap-ui", "nvim-neotest/nvim-nio", "mfussenegger/nvim-dap-python" },
     config = function()
       local dap, dapui = require("dap"), require("dapui")
-      dapui.setup()
+      dapui.setup({
+        icons = { expanded = "v", collapsed = ">", current_frame = ">" },
+        controls = { icons = {  -- clickable toolbar above the console, plain text instead of Nerd Font glyphs
+          pause = "[pause]", play = "[run]", step_into = "[into]", step_over = "[over]", step_out = "[out]",
+          step_back = "[back]", run_last = "[redo]", terminate = "[stop]", disconnect = "[disc]" } },
+      })
       dap.listeners.after.event_initialized["ide_ui"] = function() dapui.open() end
       dap.listeners.before.event_terminated["ide_ui"] = function() dapui.close() end
       dap.listeners.before.event_exited["ide_ui"] = function() dapui.close() end
