@@ -4,7 +4,7 @@ vim.g.maplocalleader = " "
 
 if vim.fn.has("nvim-0.10") == 0 then
   vim.notify("wren-ide wants Neovim >= 0.10 (you have " .. (function() local v = vim.version() return v.major .. "." .. v.minor end)() ..
-    "). Run install.sh or `ide --doctor`. Loading core settings only.", vim.log.levels.WARN)
+    "). Run install.sh or `wren --doctor`. Loading core settings only.", vim.log.levels.WARN)
 end
 
 -- repo root (config dir is a symlink into the repo)

@@ -2,7 +2,7 @@
 
 - Forces a non-interactive matplotlib backend and makes plt.show() save every open
   figure to ./_plots/NNN.png (override dir with $IDE_PLOT_DIR) and print the path.
-  View with `ide-plot` or <leader>v in nvim.
+  View with `wren-plot` or <leader>v in nvim.
 - Enables %autoreload so edited modules are picked up (like Spyder's UMR).
 """
 

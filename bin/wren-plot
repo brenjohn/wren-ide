@@ -5,7 +5,7 @@ f="${1:-}"
 if [ -z "$f" ]; then
   f="$(ls -1t "${IDE_PLOT_DIR:-_plots}"/* 2>/dev/null | head -1)"
 fi
-[ -n "$f" ] && [ -e "$f" ] || { echo "ide-plot: no plots found in ${IDE_PLOT_DIR:-_plots}/" >&2; exit 1; }
+[ -n "$f" ] && [ -e "$f" ] || { echo "wren-plot: no plots found in ${IDE_PLOT_DIR:-_plots}/" >&2; exit 1; }
 f="$(readlink -f "$f")"
 if [ -n "${SSH_CONNECTION:-}" ] || { [ -z "${DISPLAY:-}" ] && [ -z "${WAYLAND_DISPLAY:-}" ]; }; then
   echo "$f"

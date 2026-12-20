@@ -12,8 +12,8 @@ Full design: [SPEC.md](SPEC.md). Keys: [CHEATSHEET.md](CHEATSHEET.md).
 
 ```
 git clone <this repo> ~/wren-ide && ~/wren-ide/install.sh   # any folder name works
-ide ~/my-project          # nvim on the left, IPython on the right; run it again to reattach
-ide --doctor              # what's installed / missing
+wren ~/my-project          # nvim on the left, IPython on the right; run it again to reattach
+wren --doctor              # what's installed / missing
 ```
 
 ## What install.sh does
@@ -25,8 +25,8 @@ ide --doctor              # what's installed / missing
 Flags: `--offline`, `--no-env`, `--kitty`.
 
 ## On a cluster
-`module load python gcc gdb` (whatever you normally use) / `conda activate sci`, then run `ide`: IPython is taken from
-your active env so numpy/scipy import normally. Sessions survive ssh drops: `ssh host`, `ide ~/proj`.
+`module load python gcc gdb` (whatever you normally use) / `conda activate sci`, then run `wren`: IPython is taken from
+your active env so numpy/scipy import normally. Sessions survive ssh drops: `ssh host`, `wren ~/proj`.
 If compute nodes have no internet, run `install.sh` on a login node once; everything lives under `~`.
 Per-machine tweaks: `~/.ide.local.lua` (nvim), `~/.tmux.local.conf` (tmux), `vim.g.ide_cflags`, `vim.g.ide_run_flags`.
 

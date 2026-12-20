@@ -18,7 +18,7 @@ drag pane borders to resize, wheel to scroll, drag to select. Press Space and wa
 | Profile file / cell | | `Space pp` / `Space pc` |
 | Restart console | | `Space R` |
 | File explorer | `F1` | `Space e` (`Space E` reveals current file) |
-| View latest plot | | `Space v` (or run `ide-plot` in a shell) |
+| View latest plot | | `Space v` (or run `wren-plot` in a shell) |
 | Open file in a tab | click it in the tree | tabs sit above the editor; click a tab to switch |
 | Close tab | click its `×` or middle-click | `Space x` (asks before discarding changes) |
 | Next / previous tab, jump to tab N | `]b` / `[b` | `Space 1`..`Space 9` |
@@ -58,7 +58,7 @@ locally. To paste *into* nvim from another app use the terminal paste (Ctrl+Shif
 
 ## tmux (prefix = Ctrl-b)
 `Ctrl-b |` / `-` split · `Alt-arrows` move between panes · `Ctrl-b d` detach (everything keeps running) ·
-`Ctrl-b z` zoom/unzoom the current pane (hide IPython for more editor room) · `ide` again to reattach · `Ctrl-b [` scroll/copy mode (or mouse wheel) · `Ctrl-b r` reload config.
+`Ctrl-b z` zoom/unzoom the current pane (hide IPython for more editor room) · `wren` again to reattach · `Ctrl-b [` scroll/copy mode (or mouse wheel) · `Ctrl-b r` reload config.
 
 ## Debugger and profiler notes
 `Space r` runs in IPython (no breakpoints); `Space d` runs under the debugger (breakpoints work, separate process).

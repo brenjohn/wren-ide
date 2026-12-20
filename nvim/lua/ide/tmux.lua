@@ -18,7 +18,7 @@ end
 -- kind: "IPY" (IPython, right) or "RUN" (shell, bottom). Returns pane id or nil.
 function M.pane(kind)
   if not M.available() then
-    vim.notify("Not inside tmux: start with `ide` so the IPython/run panes exist", vim.log.levels.WARN)
+    vim.notify("Not inside tmux: start with `wren` so the IPython/run panes exist", vim.log.levels.WARN)
     return nil
   end
   local var = "IDE_PANE_" .. kind
@@ -29,7 +29,7 @@ function M.pane(kind)
   local split, cmd
   if kind == "IPY" then
     split = { "-h", "-l", "40%" }
-    cmd = vim.g.ide_home .. "/bin/ide-ipython"
+    cmd = vim.g.ide_home .. "/bin/wren-ipython"
   else
     split = { "-v", "-l", "30%" }
     cmd = nil

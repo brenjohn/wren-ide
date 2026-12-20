@@ -81,6 +81,10 @@ backup_link() {  # backup_link TARGET LINKNAME
 say "linking configs"
 backup_link "$IDE_HOME/nvim" "$HOME/.config/nvim"
 backup_link "$IDE_HOME/tmux/tmux.conf" "$HOME/.tmux.conf"
+# remove links from earlier versions (the command used to be called ide / ide-*)
+for old in ide ide-clip ide-doctor ide-ipython ide-plot ide-tmuxver; do
+  if [ -L "$BIN/$old" ] && [[ "$(readlink "$BIN/$old")" == "$IDE_HOME"/bin/* ]]; then rm -f "$BIN/$old"; fi
+done
 for f in "$IDE_HOME"/bin/*; do ln -sfn "$f" "$BIN/$(basename "$f")"; done
 
 # PATH for future shells
@@ -125,6 +129,6 @@ Either disable "Enable shortcuts" / the menu accelerator in Preferences, or use 
 
 EOF
 say "checking"
-"$IDE_HOME/bin/ide-doctor" || true
+"$IDE_HOME/bin/wren-doctor" || true
 echo
-echo "Start with:  ide ~/my-project      (re-attach any time with the same command)"
+echo "Start with:  wren ~/my-project      (re-attach any time with the same command)"

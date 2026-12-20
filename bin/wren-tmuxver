@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Usage: ide-tmuxver MIN   -> exit 0 if the tmux version is >= MIN (e.g. 3.2)
-min="${1:?usage: ide-tmuxver MIN}"
+# Usage: wren-tmuxver MIN   -> exit 0 if the tmux version is >= MIN (e.g. 3.2)
+min="${1:?usage: wren-tmuxver MIN}"
 v="$(tmux -V 2>/dev/null | sed -E 's/^[^0-9]*([0-9]+(\.[0-9]+)?).*/\1/')"
 [ -n "$v" ] || exit 1
 awk -v v="$v" -v m="$min" 'BEGIN{exit !(v+0 >= m+0)}'

@@ -35,16 +35,16 @@ wren-ide/
   install.sh            # idempotent; symlinks configs, bootstraps tools into ~/.local
   nvim/init.lua + lua/{options,keymaps,plugins,lsp,ipython,build}.lua
   tmux/tmux.conf
-  bin/ide               # launches tmux session: left nvim, right/bottom IPython
-  bin/ide-plot          # opens latest saved plot (local viewer or prints path)
-  bin/ide-send          # helper to send text to the IPython pane (tmux send-keys / paste-buffer)
+  bin/wren               # launches tmux session: left nvim, right/bottom IPython
+  bin/wren-plot          # opens latest saved plot (local viewer or prints path)
+  bin/wren-send          # helper to send text to the IPython pane (tmux send-keys / paste-buffer)
 ```
 
 ### tmux
 - `mouse on`, `set-clipboard on`, `history-limit 50000`, `escape-time 10`, `focus-events on`, true-colour.
 - Mouse: click to focus panes, drag borders to resize, wheel scroll, drag-select copies to clipboard (OSC52 on remote, wl-copy local).
 - Prefix stays `Ctrl-b` (don't surprise); `Ctrl-b |`/`-` splits in cwd.
-- `bin/ide <dir>` creates/attaches session `ide`: nvim (left, ~60%) + IPython (right). Survives ssh drops (reattach with `tmux attach`).
+- `bin/wren <dir>` creates/attaches session `wren`: nvim (left, ~60%) + IPython (right). Survives ssh drops (reattach with `tmux attach`).
 - Must work on tmux older than 3.4 on clusters (avoid newest-only options; guard by version).
 
 ### Neovim
@@ -66,7 +66,7 @@ wren-ide/
   - `<leader>p` run profiler (see below), `F1` file tree
 - Debugger: Python via nvim-dap + debugpy (pip into the user env), C/C++ via gdb (`gdb --interpreter=dap` or cpptools-free `nvim-dap` gdb adapter, gdb ≥14; else fallback to a tmux pane running `gdb -tui`).
 - Profiler: `<leader>p` runs `%prun` / `%lprun` (line_profiler optional) on file/cell in the IPython pane; for C/C++ `perf`/`gprof` target in Makefile helper (`<leader>P`), output in a pane.
-- Plots: set `MPLBACKEND=Agg` on remote (auto-detected by `$SSH_CONNECTION`); IPython startup file patches `plt.show()` to save to `./_plots/NNN.png` and print the path; `bin/ide-plot` opens it locally (`xdg-open`/`eog`) or prints the path/scp hint remotely.
+- Plots: set `MPLBACKEND=Agg` on remote (auto-detected by `$SSH_CONNECTION`); IPython startup file patches `plt.show()` to save to `./_plots/NNN.png` and print the path; `bin/wren-plot` opens it locally (`xdg-open`/`eog`) or prints the path/scp hint remotely.
 
 ### C / C++
 - `F5` on `.c/.cpp` = compile current file (`gcc/g++ -g -O0 -Wall -Wextra`) to `./build/<name>` and run in a bottom tmux pane.
@@ -81,26 +81,26 @@ wren-ide/
 
 ### install.sh (idempotent, no root)
 1. Detect host: `module avail`, existing `python`, `conda`, `git`, glibc version, internet reachability.
-2. Install into `~/.local` (or a conda env `ide`): neovim, tmux (if missing/old), ripgrep, clangd, ipython, debugpy, python-lsp-server/ruff. Prefer conda/micromamba from `module load`ed anaconda; fall back to prebuilt static tarballs.
+2. Install into `~/.local` (or a conda env `wren`): neovim, tmux (if missing/old), ripgrep, clangd, ipython, debugpy, python-lsp-server/ruff. Prefer conda/micromamba from `module load`ed anaconda; fall back to prebuilt static tarballs.
 3. Symlink `nvim/` to `~/.config/nvim`, `tmux.conf` to `~/.tmux.conf` (back up existing; the current `set -g mouse on` is subsumed), `bin/*` to `~/.local/bin`.
 4. Headless plugin sync (`nvim --headless "+Lazy! sync" +qa`).
 5. Flags: `--local` (apt hint for wl-clipboard, gdb), `--remote`, `--offline` (use cached plugins), `--kitty`.
-6. Prints a post-install check (`ide --doctor`) listing which components succeeded.
+6. Prints a post-install check (`wren --doctor`) listing which components succeeded.
 - Local-vs-remote differences handled by runtime detection in config, not by branching repos.
 
 ## Implementation steps (after approval)
 1. Create `~/wren-ide/`, write SPEC.md (this content) + CHEATSHEET.md (Spyder-key to nvim map, minimal vim survival keys).
-2. Write tmux.conf and nvim Lua modules; `bin/ide`, `ide-send`, `ide-plot`.
+2. Write tmux.conf and nvim Lua modules; `bin/wren`, `wren-send`, `wren-plot`.
 3. Write `install.sh` and `doctor` check.
 4. Test locally; back up existing `~/.tmux.conf` first.
 5. `git init`, commit; document cloning on a cluster.
 
 ## Verification
-- Local: `./install.sh --local`, then `ide ~/some-project`: open `.py`, `Shift-Enter` runs a `# %%` cell and variables persist in IPython; `F12` + `F5` hits a breakpoint in debugpy; `plt.show()` produces `_plots/001.png`.
+- Local: `./install.sh --local`, then `wren ~/some-project`: open `.py`, `Shift-Enter` runs a `# %%` cell and variables persist in IPython; `F12` + `F5` hits a breakpoint in debugpy; `plt.show()` produces `_plots/001.png`.
 - C: open a `.cpp`, `F5` compiles/runs; `<leader>m` with a Makefile populates quickfix on an error; clangd shows diagnostics.
 - Mouse: click files in tree, drag-resize panes, scroll.
 - Clipboard: copy in nvim, paste in another app and vice versa, local and via `ssh localhost`; OSC52 test from kitty.
-- Remote: fresh account / container without root: clone, `./install.sh --remote`, `ide --doctor` all green; reattach after dropping ssh.
+- Remote: fresh account / container without root: clone, `./install.sh --remote`, `wren --doctor` all green; reattach after dropping ssh.
 
 ## Open items (defaults chosen; shout if wrong)
 - Terminal-based debugger UI limited vs Spyder (no variable explorer was requested; `%whos` and dap-ui scopes cover it).
@@ -110,10 +110,10 @@ wren-ide/
 ---
 ## As built (deviations from the plan above)
 - Requires Neovim >= 0.10 (clipboard OSC52 via `vim.base64`, `vim.snippet`, new LSP/diagnostic APIs). On older nvim the
-  config loads core features only and `ide --doctor` flags it; install.sh provides a user-space nvim from conda-forge.
+  config loads core features only and `wren --doctor` flags it; install.sh provides a user-space nvim from conda-forge.
 - Own OSC52 provider (no plugin). Own tmux<->IPython bridge in Lua (`lua/ide/tmux.lua`, `ipython.lua`), no vim-slime.
 - Panes are tracked through tmux session variables `IDE_PANE_IPY` / `IDE_PANE_RUN`; missing panes are recreated on demand,
-  so it also works if nvim was not started by `ide`.
+  so it also works if nvim was not started by `wren`.
 - Treesitter and mason omitted on purpose (fragile offline / on old glibc); tools come from one conda-forge env.
 - Key changes vs. the plan: debug start is `Space d` (Ctrl-F5 is unreliable in terminals); restart console is `Space R`;
   F8 = continue. Shift/Ctrl-Enter work only in terminals/tmux that pass extended keys; Alt-Enter and `Space n/c` always work.
@@ -128,3 +128,4 @@ wren-ide/
 - Pending decision: highlight copies of the selection (see discussion; plain `*`/`/` search works today).
 - ruff F401/I001 were briefly silenced, then re-enabled (default ruff rules apply).
 - Profiler fixes: %%prun cell needs two extra Enters; gprof uses -b -p (flat profile only).
+- The launcher is now `wren` (was `ide`); helpers are wren-doctor/-plot/-ipython/-clip/-tmuxver and sessions are named wren-<folder>. Internal names (IDE_* variables, ~/.local/ide-env, ~/.ide.local.lua, lua/ide/) are unchanged.

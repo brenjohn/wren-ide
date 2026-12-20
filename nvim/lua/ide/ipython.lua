@@ -126,7 +126,7 @@ function M.profile_cell()
 end
 
 function M.view_plot()
-  local out = vim.fn.system({ vim.g.ide_home .. "/bin/ide-plot" })
+  local out = vim.fn.system({ vim.g.ide_home .. "/bin/wren-plot" })
   vim.notify(vim.trim(out))
 end
 
