@@ -1,6 +1,6 @@
 # wren-ide
 
-A small, capable terminal IDE: Neovim + tmux as a Spyder replacement for Python and C/C++.
+A small, capable terminal IDE.
 Neovim + tmux as a Spyder replacement for Python and C/C++, reproducible on HPC login nodes without root.
 Full design: [SPEC.md](SPEC.md). Keys: [CHEATSHEET.md](CHEATSHEET.md).
 
