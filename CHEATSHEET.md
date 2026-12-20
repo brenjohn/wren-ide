@@ -58,4 +58,9 @@ locally. To paste *into* nvim from another app use the terminal paste (Ctrl+Shif
 
 ## tmux (prefix = Ctrl-b)
 `Ctrl-b |` / `-` split · `Alt-arrows` move between panes · `Ctrl-b d` detach (everything keeps running) ·
-`ide` again to reattach · `Ctrl-b [` scroll/copy mode (or mouse wheel) · `Ctrl-b r` reload config.
+`Ctrl-b z` zoom/unzoom the current pane (hide IPython for more editor room) · `ide` again to reattach · `Ctrl-b [` scroll/copy mode (or mouse wheel) · `Ctrl-b r` reload config.
+
+## Debugger and profiler notes
+`Space r` runs in IPython (no breakpoints); `Space d` runs under the debugger (breakpoints work, separate process).
+Type commands in the REPL panel (`dap>`; click, press `i`). Program `input()` goes in the console panel.
+`Space pp` profiles the file (cProfile / gprof), `Space pc` profiles the current `# %%` cell (run earlier cells first).
