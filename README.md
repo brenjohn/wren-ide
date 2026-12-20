@@ -8,6 +8,8 @@ A small, capable terminal IDE.
 Neovim + tmux as a Spyder replacement for Python and C/C++, reproducible on HPC login nodes without root.
 Full design: [SPEC.md](SPEC.md). Keys: [CHEATSHEET.md](CHEATSHEET.md).
 
+**Why "wren"?** In European folklore, the tiny wren outflew the eagle to become king of the birds. They're also known to eat Spyders… I mean spiders.
+
 ```
 git clone <this repo> ~/wren-ide && ~/wren-ide/install.sh   # any folder name works
 ide ~/my-project          # nvim on the left, IPython on the right; run it again to reattach
