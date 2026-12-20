@@ -84,8 +84,8 @@ backup_link "$IDE_HOME/tmux/tmux.conf" "$HOME/.tmux.conf"
 for f in "$IDE_HOME"/bin/*; do ln -sfn "$f" "$BIN/$(basename "$f")"; done
 
 # PATH for future shells
-if ! grep -q 'nvim-tmux-ide' "$HOME/.bashrc" 2>/dev/null; then
-  printf '\n# nvim-tmux-ide\ncase ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) export PATH="$HOME/.local/bin:$PATH";; esac\n' >> "$HOME/.bashrc"
+if ! grep -q 'wren-ide' "$HOME/.bashrc" 2>/dev/null; then
+  printf '\n# wren-ide\ncase ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) export PATH="$HOME/.local/bin:$PATH";; esac\n' >> "$HOME/.bashrc"
   say "added ~/.local/bin to PATH in ~/.bashrc"
 fi
 export PATH="$BIN:$PATH"
