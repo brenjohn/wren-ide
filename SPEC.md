@@ -127,3 +127,4 @@ nvim-tmux-ide/
   `lua/ide/tabs.lua` closes a buffer without closing windows and prompts on unsaved changes. Quickfix close moved to `Space X`.
 - Pending decision: highlight copies of the selection (see discussion; plain `*`/`/` search works today).
 - ruff F401/I001 were briefly silenced, then re-enabled (default ruff rules apply).
+- Profiler fixes: %%prun cell needs two extra Enters; gprof uses -b -p (flat profile only).

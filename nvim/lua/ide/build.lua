@@ -62,7 +62,7 @@ end
 function M.profile()
   local ok, exe = M.compile("-pg -O2", "_prof")
   if ok then
-    M.run_in_pane(string.format("%s && gprof %s gmon.out 2>/dev/null | head -40", q(exe), q(exe)))
+    M.run_in_pane(string.format("%s && gprof -b -p %s gmon.out 2>/dev/null | head -20", q(exe), q(exe)))
   end
 end
 

@@ -119,7 +119,7 @@ function M.profile_cell()
   local pane = T.pane("IPY")
   if not pane then return end
   T.paste(pane, "%%prun -s cumulative -l 30\n" .. text)
-  T.run({ "send-keys", "-t", pane, "Enter" }) -- cell magics end with a blank line
+  T.run({ "send-keys", "-t", pane, "Enter", "Enter" }) -- cell magics need blank lines to execute
 end
 
 function M.view_plot()
