@@ -25,7 +25,7 @@ o.autoread = true
 o.confirm = true              -- ask instead of failing on unsaved buffers
 o.completeopt = { "menu", "menuone", "noselect" }
 o.list = true
-o.listchars = { tab = "» ", trail = "·" }
+o.listchars = { tab = "» " }   -- show tabs only (trailing-space dots removed)
 o.colorcolumn = "100"
 
 -- reload files changed on disk (e.g. after running a formatter in another pane)

@@ -151,6 +151,13 @@ require("lazy").setup({
     config = function()
       local dap, dapui = require("dap"), require("dapui")
       dapui.setup({
+        layouts = {
+          { position = "left", size = 40, elements = {
+            { id = "scopes", size = 0.30 }, { id = "breakpoints", size = 0.20 },
+            { id = "stacks", size = 0.25 }, { id = "watches", size = 0.25 } } },
+          -- bottom tray: larger console (REPL) so its toolbar fits; program output beside it
+          { position = "bottom", size = 14, elements = { { id = "repl", size = 0.7 }, { id = "console", size = 0.3 } } },
+        },
         icons = { expanded = "v", collapsed = ">", current_frame = ">" },
         controls = { icons = {  -- clickable toolbar above the console, plain text instead of Nerd Font glyphs
           pause = "[pause]", play = "[run]", step_into = "[into]", step_over = "[over]", step_out = "[out]",
